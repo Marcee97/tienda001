@@ -12,6 +12,20 @@ const client = new MercadoPagoConfig({
 });
 const preapprovalClient = new PreApproval(client);
 
+const obtenerDatosEmail = async (suscripcionId) => {
+  const { rows } = await pool.query(
+    `SELECT s.nombre, s.email, s.calle, s.numero, s.ciudad, s.provincia,
+            s.codigo_postal, s.talle,
+            p.nombre AS producto, c.nombre AS color
+     FROM suscripciones s
+     JOIN productos p ON p.id = s.producto_id
+     JOIN colores c ON c.id = s.color_id::int
+     WHERE s.id = $1`,
+    [suscripcionId],
+  );
+  return rows[0];
+};
+
 const webhookSuscripciones = async (req, res) => {
   const { type, data } = req.body;
 
@@ -96,18 +110,44 @@ const webhookSuscripciones = async (req, res) => {
         );
         return res.sendStatus(200);
       }
+
       const suscripcionId = existe.rows[0].id;
       const nuevoEstado =
         preapproval.status === "authorized" ? "activo" : preapproval.status;
 
-      await pool.query(
-        `UPDATE suscripciones SET preapproval_id = $1, estado = $2 WHERE id = $3`,
-        [preapproval.id, nuevoEstado, existe.rows[0].id],
+      const { rows: actualizadas } = await pool.query(
+        `UPDATE suscripciones
+         SET preapproval_id = $1, estado = $2
+         WHERE id = $3 AND estado IS DISTINCT FROM $2
+         RETURNING id`,
+        [preapproval.id, nuevoEstado, suscripcionId],
       );
 
+      // Si no cambió nada, es una notificación repetida
+      if (actualizadas.length === 0) {
+        console.log(
+          `ℹ️ Suscripción ${suscripcionId} ya estaba en estado ${nuevoEstado}, ignorando`,
+        );
+        return res.sendStatus(200);
+      }
+
       console.log(
-        `✅ Suscripción ${existe.rows[0].id} actualizada a estado: ${nuevoEstado}`,
+        `✅ Suscripción ${suscripcionId} actualizada a estado: ${nuevoEstado}`,
       );
+
+      if (nuevoEstado === "activo") {
+        try {
+          const datos = await obtenerDatosEmail(suscripcionId);
+          await enviarEmailSuscripcion({
+            tipo: "alta",
+            suscripcion: datos,
+            nuevosPagos: 0,
+          });
+        } catch (err) {
+          console.error("❌ Error enviando email de alta:", err);
+        }
+      }
+
       if (preapproval.status === "cancelled") {
         await procesarReembolso(suscripcionId);
       }
@@ -181,19 +221,10 @@ const webhookSuscripciones = async (req, res) => {
       );
 
       try {
-        const { rows: datos } = await pool.query(
-          `SELECT s.nombre, s.email, s.calle, s.numero, s.ciudad, s.provincia,
-            s.codigo_postal, s.talle,
-            p.nombre AS producto, c.nombre AS color
-     FROM suscripciones s
-     JOIN productos p ON p.id = s.producto_id
-     JOIN colores c ON c.id = s.color_id::int
-     WHERE s.id = $1`,
-          [suscripcionId],
-        );
+        const datos = await obtenerDatosEmail(suscripcionId);
         await enviarEmailSuscripcion({
           tipo: nuevosPagos % 3 === 0 ? "envio" : "pago",
-          suscripcion: datos[0],
+          suscripcion: datos,
           nuevosPagos,
         });
       } catch (err) {
