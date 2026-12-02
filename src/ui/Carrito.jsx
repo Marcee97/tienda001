@@ -134,8 +134,8 @@ export const Carrito = () => {
               </span>
             </p>
             <p className="carrito__total--subtotal-envio-cont">
-              Envío
-              <span className="carrito__total--subtotal-envio">$10.999</span>
+             El envío ya está incluido en el precio que ves.
+              <span className="carrito__total--subtotal-envio"></span>
             </p>
           </div>
           <p className="carrito__total-label">
@@ -147,7 +147,7 @@ export const Carrito = () => {
                 carrito.reduce(
                   (total, item) => total + item.precio * item.cantidad,
                   0,
-                ) + 10999,
+                ) 
               )}
             </span>
           </p>
