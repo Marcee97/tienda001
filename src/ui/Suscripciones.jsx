@@ -13,6 +13,7 @@ export const Suscripciones = () => {
     setOpenCloseModalCompra,
     openCloseMenu,
     setOpenCloseMenu,
+    cambiarModo
   } = useContext(TiendaContext);
   const [mostrar, setMostrar] = useState(false);
   return (
@@ -204,7 +205,9 @@ export const Suscripciones = () => {
             }}
           >
             Suscribirme por{" "}
-            <span className="suscripciones__btn--precio">$7.000/mes</span>
+            <span className="suscripciones__btn--precio" onClick={() => cambiarModo("suscripcion")}>
+              $7.000/mes
+            </span>
           </button>
         </div>
       </div>

@@ -68,6 +68,7 @@ export const MenuDesplegable = () => {
                 <span
                   className="menu__desplegable--text-item"
                   onClick={() => {setModoCompra((prev) => !prev);
+                    cambiarModo("unica");
                     setOpenCloseMenu(false);
                   }}
                 >
@@ -120,9 +121,8 @@ export const MenuDesplegable = () => {
           >
             <p className="menu__desplegable--numero-orden">
               (03)
-              <span className="menu__desplegable--text-item">Ubicación</span>
+              <span className="menu__desplegable--text-item">Contacto</span>
             </p>
-
             <div
               className={`menu-desplegable__seccion ${
                 seccionAbierta === "ubicacion"
@@ -131,7 +131,7 @@ export const MenuDesplegable = () => {
               }`}
             >
               <p className="menu__desplegable--contenido-text">
-                Dirección, mapa, etc.
+                WhatsApp:3385442191
               </p>
             </div>
           </li>

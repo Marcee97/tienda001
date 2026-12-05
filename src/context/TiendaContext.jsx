@@ -122,6 +122,12 @@ export const TiendaProvider = ({ children }) => {
     email: "",
   });
 
+  const cambiarModo = (modo) => {
+  console.log("cambiarModo:", modo);
+  setCarrito([]);
+  setModoCompra(modo);
+};
+
 
   return (
     <TiendaContext.Provider
@@ -171,6 +177,7 @@ export const TiendaProvider = ({ children }) => {
         setProductoSuscripcion,
         openCloseSuscripciones,
         setOpenCloseSuscripciones,
+        cambiarModo
       }}
     >
       {children}
