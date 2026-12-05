@@ -30,6 +30,7 @@ export const TiendaProvider = ({ children }) => {
   const [carrito, setCarrito] = useState([]);
   const [cantidad, setCantidad] = useState(1);
 
+
   useEffect(() => {
     const variantesDeProducto = async () => {
       const data = await fetch(`${import.meta.env.VITE_API_URL}/api/variantes`);

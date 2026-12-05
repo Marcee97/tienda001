@@ -192,7 +192,9 @@ export const ModalEnvio = () => {
                     <p className="modal-envio__item-cantidad-label">
                       Cantidad: {item.cantidad}
                     </p>
-                    <p className="modal-envio__item-precio">${item.precio}</p>
+                    <p className="modal-envio__item-precio">
+                      ${modoCompra === "suscripcion" ? 7500 : item.precio}
+                    </p>
                   </div>
                 </div>
               </article>

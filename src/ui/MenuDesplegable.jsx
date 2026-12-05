@@ -15,6 +15,7 @@ export const MenuDesplegable = () => {
     setOpenCloseSuscripciones,
     modoCompra,
     setModoCompra,
+    cambiarModo,
    
   } = useContext(TiendaContext);
 
@@ -79,7 +80,7 @@ export const MenuDesplegable = () => {
               className="menu-desplegable-item"
               onClick={(e) => {
                 toggleSeccion(e, "suscribirme");
-                setOpenCloseSuscripciones(true); // o el valor que corresponda
+                setOpenCloseSuscripciones(true); 
               }}
             >
               <p className="menu__desplegable--numero-orden">
