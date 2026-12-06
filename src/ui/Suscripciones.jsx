@@ -206,7 +206,7 @@ export const Suscripciones = () => {
           >
             Suscribirme por{" "}
             <span className="suscripciones__btn--precio" onClick={() => cambiarModo("suscripcion")}>
-              $7.000/mes
+              $7.500/mes
             </span>
           </button>
         </div>

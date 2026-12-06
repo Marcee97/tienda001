@@ -46,7 +46,7 @@ const crearSuscripcion = async (req, res) => {
         auto_recurring: {
           frequency: 1,
           frequency_type: "months",
-          transaction_amount: 500, 
+          transaction_amount: 7500, 
           currency_id: "ARS",
         },
         back_url: "https://tienda001-892w.vercel.app/success",
