@@ -16,7 +16,6 @@ export const MenuDesplegable = () => {
     modoCompra,
     setModoCompra,
     cambiarModo,
-   
   } = useContext(TiendaContext);
 
   const [seccionAbierta, setSeccionAbierta] = useState(null);
@@ -67,7 +66,8 @@ export const MenuDesplegable = () => {
                 (01)
                 <span
                   className="menu__desplegable--text-item"
-                  onClick={() => {setModoCompra((prev) => !prev);
+                  onClick={() => {
+                    setModoCompra((prev) => !prev);
                     cambiarModo("unica");
                     setOpenCloseMenu(false);
                   }}
@@ -81,7 +81,7 @@ export const MenuDesplegable = () => {
               className="menu-desplegable-item"
               onClick={(e) => {
                 toggleSeccion(e, "suscribirme");
-                setOpenCloseSuscripciones(true); 
+                setOpenCloseSuscripciones(true);
               }}
             >
               <p className="menu__desplegable--numero-orden">
@@ -136,47 +136,6 @@ export const MenuDesplegable = () => {
             </div>
           </li>
 
-          <li
-            className="menu-desplegable-item"
-            onClick={(e) => toggleSeccion(e, "sitio")}
-          >
-            <p className="menu__desplegable--numero-orden">
-              (04)
-              <span className="menu__desplegable--text-item">Sitio Web</span>
-            </p>
-
-            <div
-              className={`menu-desplegable__seccion ${
-                seccionAbierta === "sitio"
-                  ? "menu-desplegable__seccion--active"
-                  : ""
-              }`}
-            >
-              <p className="menu__desplegable--contenido-text">
-                Información del sitio web.
-              </p>
-            </div>
-          </li>
-
-          <li
-            className="menu-desplegable-item"
-            onClick={(e) => toggleSeccion(e, "chatbot")}
-          >
-            <p className="menu__desplegable--numero-orden">
-              (05)
-              <span className="menu__desplegable--text-item">ChatBot</span>
-            </p>
-
-            <div
-              className={`menu-desplegable__seccion ${
-                seccionAbierta === "chatbot"
-                  ? "menu-desplegable__seccion--active"
-                  : ""
-              }`}
-            >
-              <p className="menu__desplegable--contenido-text">Chat aquí.</p>
-            </div>
-          </li>
         </ul>
         <div className="menu-desplegable__footer">
           <img
