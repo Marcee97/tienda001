@@ -44,7 +44,6 @@ export const Carrito = () => {
           src="\back-w-svgrepo-com.svg"
         />
         <h3 className="carrito__cabecera--title">Carrito</h3>
-        <img src="\menu-horizontal-del-svgrepo-com (1).svg" alt="puntos menu" />
       </div>
       <div className="carrito__container">
         {carrito.length > 0 ? (

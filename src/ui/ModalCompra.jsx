@@ -76,7 +76,7 @@ export const ModalCompra = () => {
     if (animationCompra) {
       const timer = setTimeout(() => {
         setAnimationCompra(false);
-      }, 4000);
+      }, 1000);
       return () => clearTimeout(timer);
     }
   }, [animationCompra]);
@@ -539,7 +539,7 @@ export const ModalCompra = () => {
                   : modoCompra === "suscripcion"
                     ? "Crear suscripción"
                     : animationCompra
-                      ? "Se agregó al carrito ✓"
+                      ? "¡Listo!"
                       : "Agregar al Carrito"}
               </button>
             </div>
