@@ -136,12 +136,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 20%;
+  width: 26%;
 }
 .modalcompra__svg--cantidad {
   position: absolute;
-  top: 1px;
-  right: 69px;
+  top: 6px;
+  right: 95px;
   font-size: 0.7em;
   background-color: red;
   padding: 0.2em;
@@ -174,8 +174,34 @@
     transform: scale(1);
   }
 }
+@property --angulo {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 .modal-compra__btn-chat {
-  font-size: 1.3em;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 6px 14px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(#1A1A1A, #1A1A1A) padding-box,  /* fondo del botón */
+    conic-gradient(from var(--angulo), #383838, #1A1A1A, #1A1A1A, #1A1A1A) border-box; /* borde */
+  animation: girar-borde 3s linear infinite;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.2em;
+  
+}
+
+@keyframes girar-borde {
+  to { --angulo: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-compra__btn-chat { animation: none; }
 }
 .modal-compra__svg-carrito {
   width: 35%;

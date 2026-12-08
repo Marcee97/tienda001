@@ -299,12 +299,14 @@ export const ModalCompra = () => {
                     {carrito.length}
                   </span>
                 )}
-                <h4
+                <button
+                  type="button"
                   onClick={() => abrirChatbot()}
                   className="modal-compra__btn-chat"
                 >
+                 
                   IA
-                </h4>
+                </button>
               </div>
             </div>
             <div className="modal-compra__colores-talles">
