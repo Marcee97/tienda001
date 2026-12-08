@@ -32,7 +32,21 @@ export const MenuDesplegable = () => {
         setOpenCloseMenu(false);
       }}
     >
-      <h2 className="menu-desplegable-title">Art3mia</h2>
+      <div className="menu-desplegable-title">
+        <p className="menu-desplegable-title-svg">
+          <svg viewBox="0 0 120 120" width="30" height="30">
+            <path
+              d="M 15 105 L 60 10 L 105 105"
+              stroke="white"
+              strokeWidth="12"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span className="menu-desplegable-title-text">rt3mia</span>
+        </p>
+      </div>
       <div
         className="menu-desplegable-cont"
         onClick={(e) => e.stopPropagation()}
@@ -135,7 +149,6 @@ export const MenuDesplegable = () => {
               </p>
             </div>
           </li>
-
         </ul>
         <div className="menu-desplegable__footer">
           <img

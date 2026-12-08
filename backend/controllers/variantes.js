@@ -1,7 +1,7 @@
 const { pool } = require("../database/db.config.js");
 
 const getCatalogoCompleto = async (req, res) => {
-  console.log("llega el id seleccionado para el modal atraves de params");
+  console.log("llamado a catalogo completo");
 
   try {
     const result = await pool.query(`
