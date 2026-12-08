@@ -356,7 +356,7 @@ export const ModalCompra = () => {
                       <span className="modal-compra__precio--unidad parpadeo-suscripcion">
                         Suscripcion{" "}
                       </span>
-                      ${formatearPrecio(7000)}
+                      ${formatearPrecio(7500)}
                       <span className="modal-compra__precio--unidad">/Mes</span>
                     </>
                   ) : (
