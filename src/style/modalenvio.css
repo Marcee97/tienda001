@@ -124,6 +124,10 @@
   color: #cf0b0b;
   font-size: 0.8em;
 }
+.modal-envio__label-text--email{
+  color: #7d7d7d;
+  font-size: 0.7em;
+}
 
 .modal-envio__input-formulario {
   padding: 0.9em;
