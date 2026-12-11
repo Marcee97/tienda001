@@ -69,9 +69,43 @@ justify-content: center;
 }
 .menu-desplegable-title-text{
   font-size: 1.2em;
-  color: #ffffff;
+  color: #222222;
   font-weight: 100;
   letter-spacing: 2px;
+  animation: brillo 29s ease-in-out infinite;
+}
+
+@keyframes brillo {
+  0% {
+    color: #222222;
+  }
+  12% {
+    color: #555555;
+  }
+  23% {
+    color: #333333;
+  }
+  37% {
+    color: #888888;
+  }
+  48% {
+    color: #040404c5;
+  }
+  61% {
+    color: #bbbbbb;
+  }
+  72% {
+    color: #555555;
+  }
+  84% {
+    color: #eeeeee;
+  }
+  93% {
+    color: #777777;
+  }
+  100% {
+    color: #222222;
+  }
 }
 .menu-desplegable-cont{
 padding:  .7em .7em .7em .2em;
