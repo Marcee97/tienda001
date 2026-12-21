@@ -54,6 +54,8 @@ export const ModalCompra = () => {
     setProductoSuscripcion,
     openCloseEnvios,
     setOpenCloseEnvios,
+    visibilidadMenu,
+    setVisibilidadMenu,
   } = useContext(TiendaContext);
 
   const cargandoVariantes = variantes.length === 0;
@@ -304,7 +306,6 @@ export const ModalCompra = () => {
                   onClick={() => abrirChatbot()}
                   className="modal-compra__btn-chat"
                 >
-                 
                   IA
                 </button>
               </div>
@@ -521,6 +522,7 @@ export const ModalCompra = () => {
                     );
                     setOpenCloseModalCompra(false);
                     setOpenCloseEnvios(true);
+                    setVisibilidadMenu(false);
                     return;
                   }
 
