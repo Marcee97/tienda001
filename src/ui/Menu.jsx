@@ -3,10 +3,10 @@ import "../style/menu.css";
 import { MenuDesplegable } from "./MenuDesplegable";
 import { TiendaContext } from "../context/TiendaContext";
 export const Menu = () => {
-const {openCloseMenu, setOpenCloseMenu, carrito,visibilidadTitle, openCloseCarrito, openChatbot} = useContext(TiendaContext)
+const {openCloseMenu, setOpenCloseMenu, carrito,visibilidadTitle, openCloseCarrito, openChatbot, openCloseEnvios} = useContext(TiendaContext)
 
   return (
-    <section className={openCloseMenu || openCloseCarrito || openChatbot ? "menu menu-hidden" : "menu"}>
+    <section className={openCloseMenu || openCloseCarrito || openChatbot || openCloseEnvios ? "menu menu-hidden" : "menu"}>
       <div className="img-back-container">
       </div>
       <div className={"menu__container"}>

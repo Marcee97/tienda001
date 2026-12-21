@@ -20,7 +20,7 @@ export const TiendaProvider = ({ children }) => {
   const [openChatbot, setOpenChatbot] = useState(false);
   const [index, setIndex] = useState(0);
   const [stockAgotado, setStockAgotado] = useState(false);
-
+  const [visibilidadMenu, setVisibilidadMenu] = useState(true);
   const [modoCompra, setModoCompra] = useState("unica"); // "unica" | "suscripcion"
   const [productoSuscripcion, setProductoSuscripcion] = useState(null);
 
@@ -29,7 +29,6 @@ export const TiendaProvider = ({ children }) => {
 
   const [carrito, setCarrito] = useState([]);
   const [cantidad, setCantidad] = useState(1);
-
 
   useEffect(() => {
     const variantesDeProducto = async () => {
@@ -123,11 +122,10 @@ export const TiendaProvider = ({ children }) => {
   });
 
   const cambiarModo = (modo) => {
-  console.log("cambiarModo:", modo);
-  setCarrito([]);
-  setModoCompra(modo);
-};
-
+    console.log("cambiarModo:", modo);
+    setCarrito([]);
+    setModoCompra(modo);
+  };
 
   return (
     <TiendaContext.Provider
@@ -177,7 +175,9 @@ export const TiendaProvider = ({ children }) => {
         setProductoSuscripcion,
         openCloseSuscripciones,
         setOpenCloseSuscripciones,
-        cambiarModo
+        cambiarModo,
+        visibilidadMenu,
+        setVisibilidadMenu,
       }}
     >
       {children}

@@ -15,6 +15,7 @@ export const ModalEnvio = () => {
     setModoCompra,
     productoSuscripcion,
     setProductoSuscripcion,
+   
   } = useContext(TiendaContext);
 
   const [errores, setErrores] = useState({});
@@ -328,7 +329,9 @@ export const ModalEnvio = () => {
           />
           <p className="modal-envio__label">
             Email{" "}
-            <span className="modal-envio__label-text--email">Para suscripcion debe ser el mismo Email que usas en Mercadopago</span> 
+            <span className="modal-envio__label-text--email">
+              Para suscripcion debe ser el mismo Email que usas en Mercadopago
+            </span>
             {errores.email && (
               <span className="modal-envio__error">{errores.email}</span>
             )}
