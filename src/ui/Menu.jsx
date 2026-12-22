@@ -16,11 +16,13 @@ export const Menu = () => {
 const mostrarSuscripcion =
   animarSuscripcion && !openCloseMenu && !openCloseCarrito;
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setAnimarSuscripcion(true);
-    }, 1000);
+      const mostrar = setTimeout(() => setAnimarSuscripcion(true), 1000);
+  const ocultar = setTimeout(() => setAnimarSuscripcion(false), 7000);
 
-    return () => clearTimeout(timer);
+  return () => {
+    clearTimeout(mostrar);
+    clearTimeout(ocultar);
+  };
   }, []);
   return (
     <section

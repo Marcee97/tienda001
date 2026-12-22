@@ -90,6 +90,8 @@
   transform: translateX(100%);
   opacity: 0;
   visibility: hidden;
+  position: relative;
+  z-index: -99;
   transition: transform .5s ease, opacity .5s ease, visibility .5s;
 }
 
@@ -97,7 +99,7 @@
   transform: translateX(0);
   opacity: 1;
   visibility: visible;
-  animation: brilloSutil 6s ease-in-out infinite;
+  animation: brilloSutil 4s ease-in-out infinite;
 }
 
 @keyframes brilloSutil {
