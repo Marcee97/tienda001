@@ -52,7 +52,7 @@ const mostrarSuscripcion =
           <li className="menu__item">
             <img
               className="menu__icon"
-              src="public\menu-horizontal-del-svgrepo-com (1).svg"
+              src="\menu-horizontal-del-svgrepo-com (1).svg"
             />
           </li>
         </ul>
